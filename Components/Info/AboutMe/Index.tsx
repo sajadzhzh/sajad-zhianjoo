@@ -54,7 +54,7 @@ export default function AboutMe() {
 
       {loading && <Loading />}
 
-      {resume.length > 0 && (
+      {resume && resume.length > 0 && (
         <Button
           theme="primary"
           onClick={() => window.open(resume[0].link, "_blank")}
