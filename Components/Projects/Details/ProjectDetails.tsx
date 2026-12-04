@@ -19,7 +19,7 @@ type ProjectType = {
   address: string;
   abilities: string;
   thumbnail: string;
-  images: string;
+  images: string[];
 };
 
 export default function Details({ id }: { id: string }) {
@@ -83,7 +83,7 @@ export default function Details({ id }: { id: string }) {
 
             <div className="flex items-center justify-center rounded-xl order-1 lg:order-2" ref={scrollAnimation("fade-right")}>
               <Image
-                src={`${process.env.NEXT_PUBLIC_API_SERVER_URL}${project?.thumbnail}`}
+                src={`${project?.thumbnail}`}
                 alt="Project"
                 width={500}
                 height={500}
@@ -94,9 +94,9 @@ export default function Details({ id }: { id: string }) {
           </div>
 
           <div className="mt-20 mb-10 Container w-full grid justify-items-center grid-cols-1 min-[810px]:grid-cols-2 xl:grid-cols-3 gap-4">
-            {JSON.parse(JSON.parse(project?.images)).map((i: any, index: any) => (
+            {project?.images.map((i: any, index: any) => (
               <Image
-                src={`${process.env.NEXT_PUBLIC_API_SERVER_URL}${i}`}
+                src={`${i}`}
                 key={index}
                 alt="Project"
                 width={500}

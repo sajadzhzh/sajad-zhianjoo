@@ -12,12 +12,12 @@ type projectType = {
   name: string;
   sort: string;
   short_description: string;
-  abilities: string;
+  abilities: string[];
   thumbnail: string;
 };
 
 export default function ProjectItem({ data }: { data: projectType }) {
-  const parsedAbilities = JSON.parse(JSON.parse(data.abilities));
+  const parsedAbilities = data.abilities;
 
   return (
     <Link
@@ -25,7 +25,7 @@ export default function ProjectItem({ data }: { data: projectType }) {
       className="project-item opacity-0"
       ref={scrollAnimation("fade-up")}
     >
-      <Image src={`${process.env.NEXT_PUBLIC_API_SERVER_URL}${data.thumbnail}`} unoptimized alt="project" width={500} height={500} />
+      <Image src={`${data.thumbnail}`} unoptimized alt="project" width={500} height={500} />
       <div className="flex flex-col gap-2 w-full px-3 py-2">
         <h2 className="text-[18px]">{data.name}</h2>
         <h6 className="text-[14px] text-(--muted)">{data.sort}</h6>
